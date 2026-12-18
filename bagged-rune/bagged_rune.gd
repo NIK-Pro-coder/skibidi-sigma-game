@@ -23,7 +23,7 @@ func _physics_process(delta: float) -> void:
     var dp := get_global_mouse_position() - global_position
     apply_central_impulse(dp * delta * 60)
     
-    linear_damp = ((200 - dp.length()) / 20.0)
+    linear_damp = max(0, (200 - dp.length()) / 20.0)
   else:
     linear_damp = 0
     collision_mask = 3

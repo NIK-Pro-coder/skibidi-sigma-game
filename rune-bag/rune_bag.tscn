@@ -3,27 +3,32 @@
 [ext_resource type="Script" uid="uid://b5ibu5u7six0" path="res://rune-bag/rune_bag.gd" id="1_lewsp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d6syc"]
-size = Vector2(432, 20)
+size = Vector2(432, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_86vr0"]
-size = Vector2(20, 570)
+size = Vector2(40, 570)
 
 [node name="RuneBag" type="StaticBody2D" unique_id=1991683573]
 collision_mask = 0
 script = ExtResource("1_lewsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=594347937]
-position = Vector2(216, 560)
+position = Vector2(226, 560)
 shape = SubResource("RectangleShape2D_d6syc")
+one_way_collision = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1676351493]
-position = Vector2(424, 285)
+position = Vector2(434, 285)
 shape = SubResource("RectangleShape2D_86vr0")
+one_way_collision = true
+one_way_collision_direction = Vector2(1, 0)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=866391315]
-position = Vector2(10, 285)
+position = Vector2(20, 285)
 shape = SubResource("RectangleShape2D_86vr0")
+one_way_collision = true
+one_way_collision_direction = Vector2(-1, 0)
 
 [node name="Spawnpoint" type="Marker2D" parent="." unique_id=737192566]
 unique_name_in_owner = true
-position = Vector2(216, 0)
+position = Vector2(226, 0)
