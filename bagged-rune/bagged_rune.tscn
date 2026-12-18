@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bgmkgxmx0gt2d"]
+
+[ext_resource type="Script" uid="uid://d1ubcgjm8q5fk" path="res://bagged-rune/bagged_rune.gd" id="1_hhhdv"]
+[ext_resource type="Texture2D" uid="uid://b5ojihdjx34hd" path="res://bagged-rune/delta-rune.png" id="1_kx6al"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kx6al"]
+radius = 12.0
+
+[node name="BaggedRune" type="RigidBody2D" unique_id=1105331073]
+collision_layer = 2
+collision_mask = 3
+input_pickable = true
+script = ExtResource("1_hhhdv")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1779107257]
+unique_name_in_owner = true
+texture = ExtResource("1_kx6al")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1518326241]
+shape = SubResource("CircleShape2D_kx6al")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

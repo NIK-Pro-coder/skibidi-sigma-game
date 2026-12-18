@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RuneResource" format=3 uid="uid://6flh8g55qr7d"]
+
+[ext_resource type="Script" uid="uid://bntpkq8yivrnl" path="res://rune-resources/rune_resource.gd" id="1_srg1i"]
+[ext_resource type="Texture2D" uid="uid://b5ojihdjx34hd" path="res://bagged-rune/delta-rune.png" id="2_khhc6"]
+
+[resource]
+script = ExtResource("1_srg1i")
+name = "Delta Rune"
+texture = ExtResource("2_khhc6")
+metadata/_custom_type_script = "uid://bntpkq8yivrnl"
