@@ -5,6 +5,9 @@ const MOUSE_SENSITIVITY: float = 1.0
 
 const SPEED: float = 5.0
 
+const JUMP_STRENGTH: float = 17.0
+const GRAVITY: float = 0.75
+
 @onready var camera: Camera3D = %Camera
 
 var forward: Vector3 = Vector3(0.0, 0.0, -1.0)
@@ -18,10 +21,15 @@ func _physics_process(delta: float) -> void:
     "back", "forward"
   )
   
-  velocity = (
+  var vel := (
     forward * dir.y + \
     Vector3(-forward.z, 0.0, forward.x) * dir.x
   ) * SPEED * delta * 60
+  
+  if Input.is_action_pressed("jump") and is_on_floor():
+    velocity.y = JUMP_STRENGTH
+  
+  velocity = Vector3(vel.x, velocity.y - GRAVITY, vel.z)
   
   move_and_slide()
 
