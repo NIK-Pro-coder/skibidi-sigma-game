@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5ojihdjx34hd"
-path="res://.godot/imported/delta-rune.png-e4f68bee56181a159a26182d5cb19594.ctex"
+path="res://.godot/imported/delta-rune.png-068a48378f75e443753eacd867d46351.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://rune-resources/delta-rune.png"
-dest_files=["res://.godot/imported/delta-rune.png-e4f68bee56181a159a26182d5cb19594.ctex"]
+source_file="res://rune-resources/sprites/delta-rune.png"
+dest_files=["res://.godot/imported/delta-rune.png-068a48378f75e443753eacd867d46351.ctex"]
 
 [params]
 

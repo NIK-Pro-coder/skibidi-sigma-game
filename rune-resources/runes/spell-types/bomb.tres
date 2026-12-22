@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellTypeRune" format=3 uid="uid://blf0abfg6txds"]
+
+[ext_resource type="Script" uid="uid://d0jxa8hj4p7gn" path="res://rune-resources/scripts/spell_type.gd" id="1_y74cb"]
+
+[resource]
+script = ExtResource("1_y74cb")
+spell_type = 4
+name = "Bomb Rune"
+metadata/_custom_type_script = "uid://d0jxa8hj4p7gn"

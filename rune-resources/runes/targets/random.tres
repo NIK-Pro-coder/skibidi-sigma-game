@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TargetRune" format=3 uid="uid://du1sgsfg6vd7c"]
+
+[ext_resource type="Script" uid="uid://swa6vixsvptl" path="res://rune-resources/scripts/target_rune.gd" id="1_3mn88"]
+
+[resource]
+script = ExtResource("1_3mn88")
+target_type = 2
+name = "Random Rune"
+metadata/_custom_type_script = "uid://swa6vixsvptl"

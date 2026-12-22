@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellTypeRune" format=3 uid="uid://dolemg37xme6d"]
+
+[ext_resource type="Script" uid="uid://d0jxa8hj4p7gn" path="res://rune-resources/scripts/spell_type.gd" id="1_ot2t1"]
+
+[resource]
+script = ExtResource("1_ot2t1")
+spell_type = 3
+name = "Beam Rune"
+metadata/_custom_type_script = "uid://d0jxa8hj4p7gn"

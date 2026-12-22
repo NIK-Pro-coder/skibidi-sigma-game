@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ModifierRune" format=3 uid="uid://bvflscy4mjljr"]
+
+[ext_resource type="Script" uid="uid://d125607amqm8g" path="res://rune-resources/scripts/modifier_rune.gd" id="1_ie3o7"]
+
+[resource]
+script = ExtResource("1_ie3o7")
+changed_stat = 3
+change_by = 0.1
+name = "Homing Rune"
+metadata/_custom_type_script = "uid://d125607amqm8g"

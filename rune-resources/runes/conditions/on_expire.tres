@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ConditionRune" format=3 uid="uid://blwrq6b66w3ek"]
+
+[ext_resource type="Script" uid="uid://c82visikfr3ij" path="res://rune-resources/scripts/condition_rune.gd" id="1_xabse"]
+
+[resource]
+script = ExtResource("1_xabse")
+condition_type = 1
+name = "On Expire Rune"
+metadata/_custom_type_script = "uid://c82visikfr3ij"

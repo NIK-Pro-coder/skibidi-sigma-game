@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SpellTypeRune" format=3 uid="uid://72jbuk11q5dp"]
+
+[ext_resource type="Script" uid="uid://d0jxa8hj4p7gn" path="res://rune-resources/scripts/spell_type.gd" id="1_d6saf"]
+
+[resource]
+script = ExtResource("1_d6saf")
+spell_type = 5
+name = "Smite Rune"
+metadata/_custom_type_script = "uid://d0jxa8hj4p7gn"

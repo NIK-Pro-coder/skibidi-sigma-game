@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ElementRune" format=3 uid="uid://nc7qc5vueie7"]
+
+[ext_resource type="Script" uid="uid://bhxb6khqr1t54" path="res://rune-resources/scripts/element_rune.gd" id="1_2833c"]
+
+[resource]
+script = ExtResource("1_2833c")
+element_type = 6
+name = "Dark Rune"
+metadata/_custom_type_script = "uid://bhxb6khqr1t54"

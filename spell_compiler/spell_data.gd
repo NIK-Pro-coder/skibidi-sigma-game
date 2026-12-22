@@ -2,9 +2,9 @@ extends Resource
 class_name SpellData
 
 enum Elements { NORMAL, FIRE, WATER, EARTH, AIR, LIGHT, DARK }
-enum Types { MISSILE, EXPLOSION, SLASH, BEAM, BOMB, SMITE, STAT_EFFECT }
+enum Types { MISSILE, EXPLOSION, SLASH, BEAM, BOMB, SMITE, CHAIN }
 enum Targets { MOUSE, SELF, RANDOM }
-enum Stats { DAMAGE, PROJ_SPD, CHARGE, HOMING_STR, PROJ_AMT, LIFETIME, ACCURACY }
+enum Stats { ACCURACY, CHARGE, DAMAGE, HOMING_STR, LIFETIME, PROJ_AMT, PROJ_SPD }
 
 @export var invalid: bool = false
 

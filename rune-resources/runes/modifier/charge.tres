@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ModifierRune" format=3 uid="uid://b52xewqr6scj"]
+
+[ext_resource type="Script" uid="uid://d125607amqm8g" path="res://rune-resources/scripts/modifier_rune.gd" id="1_ij8oi"]
+
+[resource]
+script = ExtResource("1_ij8oi")
+changed_stat = 2
+change_by = 0.1
+name = "Chargeability Rune"
+metadata/_custom_type_script = "uid://d125607amqm8g"

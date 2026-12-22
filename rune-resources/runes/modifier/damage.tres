@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ModifierRune" format=3 uid="uid://42dv3tvp1612"]
+
+[ext_resource type="Script" uid="uid://d125607amqm8g" path="res://rune-resources/scripts/modifier_rune.gd" id="1_ekc0p"]
+
+[resource]
+script = ExtResource("1_ekc0p")
+change_by = 1.0
+name = "Damage Rune"
+metadata/_custom_type_script = "uid://d125607amqm8g"
