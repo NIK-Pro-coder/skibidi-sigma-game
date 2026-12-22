@@ -18,8 +18,36 @@ func add_rune(rune: RuneResource) -> void:
   r.global_position = spawnpoint.global_position
 
 func _ready() -> void:
-  for i in range(29):
-    add_rune(preload("uid://6flh8g55qr7d"))
+  for i in [
+    "uid://blwrq6b66w3ek",
+    "uid://5pueh12d267f",
+    
+    "uid://bkoccjocelkp6",
+    "uid://nc7qc5vueie7",
+    "uid://olxm1vm08vp",
+    "uid://di3vyt6sg57m5",
+    "uid://bn10rukhotcdq",
+    "uid://b8h4ofpwgs0nm",
+    
+    "uid://c7m7yad2wj61k",
+    "uid://b52xewqr6scj",
+    "uid://42dv3tvp1612",
+    "uid://bvflscy4mjljr",
+    "uid://dj4tahmcef5l6",
+    "uid://bqygx5gv35gh2",
+    "uid://6flh8g55qr7d",
+    
+    "uid://dolemg37xme6d",
+    "uid://blf0abfg6txds",
+    "uid://bb3sjhwrcl3vh",
+    "uid://cvgyq4jfn2jhh",
+    "uid://7j6wvvtpg4qy",
+    "uid://72jbuk11q5dp",
+    
+    "uid://du1sgsfg6vd7c",
+    "uid://cvy2q5v2la61e"
+  ]:
+    add_rune(load(i))
 
 func _on_rune_kill_body_entered(body: BaggedRune) -> void:
   body.queue_free()

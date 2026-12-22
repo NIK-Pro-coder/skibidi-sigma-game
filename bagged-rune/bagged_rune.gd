@@ -2,20 +2,22 @@ extends RigidBody2D
 class_name BaggedRune
 
 @onready var icon: Sprite2D = %Icon
+@onready var rune_name: RichTextLabel = %RuneName
 
 var rune: RuneResource
 var bag: RuneBag
 
 func _ready() -> void:
-  icon.texture = rune.texture
+  if rune.texture: icon.texture = rune.texture
+  rune_name.text = rune.name
 
 var maintain_grab: bool = false
 var snapped_to_slot: bool = false
 var slot_snapped: RuneSlot
 
-func _physics_process(delta: float) -> void:
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
   var mpos := get_global_mouse_position()
-  var hovered := (global_position - mpos).length_squared() < 150
+  var hovered := (global_position - mpos).length_squared() < 200
   
   if Input.is_action_pressed("grab_rune"):
     if !bag.is_grabbing and hovered:
@@ -27,6 +29,7 @@ func _physics_process(delta: float) -> void:
   
   if snapped_to_slot:
     rotation = 0
+    linear_velocity = Vector2.ZERO
     global_position = slot_snapped.global_position + slot_snapped.size / 2.0
     if !maintain_grab:
       slot_snapped.full = true
@@ -56,7 +59,7 @@ func _physics_process(delta: float) -> void:
       collision_mask = 2
       
       var dp := get_global_mouse_position() - global_position
-      apply_central_impulse(dp * delta * 60)
+      apply_central_impulse(dp)
       
       linear_damp = max(0, (200 - dp.length()) / 20.0)
   else:

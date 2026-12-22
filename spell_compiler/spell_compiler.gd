@@ -13,6 +13,7 @@ static func _handle_element_rune(rune: ElementRune, spell: SpellData) -> void:
     return
   
   spell.invalid = true
+  spell.why_invalid = "Too many elements"
 static func _handle_modifier_rune(rune: ModifierRune, spell: SpellData) -> void:
   match rune.changed_stat:
     SpellData.Stats.DAMAGE: spell.damage += rune.change_by
@@ -25,12 +26,14 @@ static func _handle_modifier_rune(rune: ModifierRune, spell: SpellData) -> void:
 static func _handle_spell_type_rune(rune: SpellTypeRune, spell: SpellData) -> void:
   if spell.spell_type != SpellData.Types.MISSILE:
     spell.invalid = true
+    spell.why_invalid = "Too many spell types"
     return
   
   spell.spell_type = rune.spell_type
 static func _handle_target_type_rune(rune: TargetRune, spell: SpellData) -> void:
   if spell.target_type != SpellData.Targets.MOUSE:
     spell.invalid = true
+    spell.why_invalid = "Too many target types"
     return
   
   spell.target_type = rune.target_type
@@ -63,7 +66,7 @@ static func compile(runes: Array[RuneResource]) -> SpellData:
     for l in range(extra_trigger.pop_front() + 1):
       if rune is ElementRune: _handle_element_rune(rune, spell)
       elif rune is ModifierRune: _handle_modifier_rune(rune, spell)
-      elif rune is SpellTypeRune: _handle_modifier_rune(rune, spell)
+      elif rune is SpellTypeRune: _handle_spell_type_rune(rune, spell)
       elif rune is TargetRune: _handle_target_type_rune(rune, spell)
       elif rune is TriggerRune: _handle_trigger_rune(rune)
       elif rune is ConditionRune:
@@ -74,7 +77,10 @@ static func compile(runes: Array[RuneResource]) -> SpellData:
           ConditionRune.Conditions.ON_HIT: spell.on_hit = nested
           ConditionRune.Conditions.ON_EXPIRE: spell.on_expire = nested
         
-        if nested.invalid: spell.invalid = true
+        if nested.invalid:
+          spell.invalid = true
+          spell.why_invalid = nested.why_invalid
+        
         return spell
     
     if spell.invalid: break

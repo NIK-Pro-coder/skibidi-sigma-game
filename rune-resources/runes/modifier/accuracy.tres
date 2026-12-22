@@ -4,7 +4,6 @@
 
 [resource]
 script = ExtResource("1_ts7ki")
-changed_stat = 6
 change_by = 0.1
 name = "Accuracy Rune"
 metadata/_custom_type_script = "uid://d125607amqm8g"

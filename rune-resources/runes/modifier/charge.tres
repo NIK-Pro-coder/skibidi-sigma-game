@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_ij8oi")
-changed_stat = 2
+changed_stat = 1
 change_by = 0.1
 name = "Chargeability Rune"
 metadata/_custom_type_script = "uid://d125607amqm8g"

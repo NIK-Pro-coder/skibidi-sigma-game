@@ -21,4 +21,24 @@ func _on_button_pressed() -> void:
   for i: RuneSlot in rune_slots.get_children():
     if i.full: runes.push_back(i.rune)
   
-  SpellCompiler.compile(runes)
+  var spell := SpellCompiler.compile(runes)
+  
+  print("invalid: ", spell.invalid)
+  print("reason: ", spell.why_invalid)
+  
+  print("target type: ", spell.target_type)
+  print("spell type: ", spell.spell_type)
+  
+  print("element 1: ", spell.element_1)
+  print("element 2: ", spell.element_2)
+  
+  print("on hit: ", spell.on_hit)
+  print("on expire: ", spell.on_expire)
+
+  print("damage: ", spell.damage)
+  print("projectile_speed: ", spell.projectile_speed)
+  print("chargeability: ", spell.chargeability)
+  print("homing_strength: ", spell.homing_strength)
+  print("projectile_amount: ", spell.projectile_amount)
+  print("lifetime: ", spell.lifetime)
+  print("accuracy: ", spell.accuracy)

@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_hpmws")
-changed_stat = 4
+changed_stat = 5
 change_by = 1.0
 name = "Projectile Amt Rune"
 metadata/_custom_type_script = "uid://d125607amqm8g"

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_ekc0p")
+changed_stat = 2
 change_by = 1.0
 name = "Damage Rune"
 metadata/_custom_type_script = "uid://d125607amqm8g"

@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_7fyxs")
-changed_stat = 1
+changed_stat = 6
 change_by = 50.0
 name = "Projectile Spd Rune"
 texture = ExtResource("2_7fyxs")

@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_xqp7i")
-changed_stat = 5
+changed_stat = 4
 change_by = 1.0
 name = "Lifetime Rune"
 metadata/_custom_type_script = "uid://d125607amqm8g"

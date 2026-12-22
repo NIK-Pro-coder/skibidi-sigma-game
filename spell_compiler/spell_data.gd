@@ -6,7 +6,8 @@ enum Types { MISSILE, EXPLOSION, SLASH, BEAM, BOMB, SMITE, CHAIN }
 enum Targets { MOUSE, SELF, RANDOM }
 enum Stats { ACCURACY, CHARGE, DAMAGE, HOMING_STR, LIFETIME, PROJ_AMT, PROJ_SPD }
 
-@export var invalid: bool = false
+var invalid: bool = false
+var why_invalid: String
 
 @export var target_type: Targets
 @export var spell_type: Types
