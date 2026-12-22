@@ -170,7 +170,9 @@ joypads/ignore_joypad_on_unfocused_application=true
 [layer_names]
 
 2d_physics/layer_1="rune bag"
+3d_physics/layer_1="environment"
 2d_physics/layer_2="runes"
+3d_physics/layer_2="player"
 
 [physics]
 

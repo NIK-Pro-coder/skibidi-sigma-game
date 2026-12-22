@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cr8rxlepr6j0e"]
 
 [ext_resource type="PackedScene" uid="uid://fdccpotwysc7" path="res://player/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://btcmd0nekjrog" path="res://spell-types/magic_missile.tscn" id="2_0xm2m"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 size = Vector3(500, 0, 500)
@@ -12,6 +13,7 @@ size = Vector3(500, 0, 500)
 [node name="Main" type="Node3D" unique_id=202684750]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=698508208]
+collision_mask = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=577405360]
 mesh = SubResource("BoxMesh_7dm0k")
@@ -19,12 +21,15 @@ mesh = SubResource("BoxMesh_7dm0k")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=837149420]
 shape = SubResource("WorldBoundaryShape3D_bf5fw")
 
-[node name="Player" parent="." unique_id=1958144331 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0032117814, 1, -0.0032641664)
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1935707162]
 transform = Transform3D(1, 0, 0, 0, 0.807405, 0.58999753, 0, -0.58999753, 0.807405, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1027444770]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8569381, -5.57672)
 mesh = SubResource("CapsuleMesh_ig7tw")
+
+[node name="Player" parent="." unique_id=1958144331 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0032117814, 1, -0.0032641664)
+
+[node name="MagicMissile" parent="." unique_id=3837448 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2422886, 4.389249, -2.7161608)

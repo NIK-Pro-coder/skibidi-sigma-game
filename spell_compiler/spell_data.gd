@@ -25,3 +25,6 @@ var why_invalid: String
 @export var projectile_amount: float = 1.0
 @export var lifetime: float = 0.5
 @export var accuracy: float = 1.0
+
+func cast(p: Player) -> void:
+  pass
