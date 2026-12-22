@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dquk77hn4ujy5"]
+
+[ext_resource type="Script" uid="uid://5bryenxxcfs5" path="res://crafting-menu/rune_slot.gd" id="1_rmxtr"]
+
+[node name="RuneSlot" type="Control" unique_id=418535667 groups=["rune_slot"]]
+z_index = -1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rmxtr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=655473952]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)

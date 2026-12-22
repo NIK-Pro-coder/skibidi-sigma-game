@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ModifierRune" format=3 uid="uid://dj4tahmcef5l6"]
+
+[ext_resource type="Script" uid="uid://d125607amqm8g" path="res://rune-resources/scripts/modifier_rune.gd" id="1_xqp7i"]
+
+[resource]
+script = ExtResource("1_xqp7i")
+changed_stat = 4
+change_by = 1.0
+name = "Lifetime Rune"
+metadata/_custom_type_script = "uid://d125607amqm8g"

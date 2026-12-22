@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ModifierRune" format=3 uid="uid://c7m7yad2wj61k"]
+
+[ext_resource type="Script" uid="uid://d125607amqm8g" path="res://rune-resources/scripts/modifier_rune.gd" id="1_ts7ki"]
+
+[resource]
+script = ExtResource("1_ts7ki")
+change_by = 0.1
+name = "Accuracy Rune"
+metadata/_custom_type_script = "uid://d125607amqm8g"

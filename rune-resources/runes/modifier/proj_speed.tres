@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ModifierRune" format=3 uid="uid://6flh8g55qr7d"]
+
+[ext_resource type="Script" uid="uid://d125607amqm8g" path="res://rune-resources/scripts/modifier_rune.gd" id="1_7fyxs"]
+[ext_resource type="Texture2D" uid="uid://b5ojihdjx34hd" path="res://rune-resources/sprites/delta-rune.png" id="2_7fyxs"]
+
+[resource]
+script = ExtResource("1_7fyxs")
+changed_stat = 6
+change_by = 50.0
+name = "Projectile Spd Rune"
+texture = ExtResource("2_7fyxs")
+metadata/_custom_type_script = "uid://bntpkq8yivrnl"

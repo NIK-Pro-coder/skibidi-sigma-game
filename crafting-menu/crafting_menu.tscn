@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cr4g3l1fjv2n6"]
+
+[ext_resource type="Theme" uid="uid://dy0y1t5y02vya" path="res://main_theme.tres" id="1_bf5fw"]
+[ext_resource type="Script" uid="uid://bnfdjr2xwyymy" path="res://crafting-menu/crafting_menu.gd" id="2_xjbku"]
+[ext_resource type="PackedScene" uid="uid://k17joad5fe0m" path="res://rune-bag/rune_bag.tscn" id="3_a3sfs"]
+
+[node name="CraftingMenu" type="Control" unique_id=833245565]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bf5fw")
+script = ExtResource("2_xjbku")
+
+[node name="RuneBag" parent="." unique_id=1991683573 instance=ExtResource("3_a3sfs")]
+unique_name_in_owner = true
+position = Vector2(229, 273)
+input_pickable = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=27835797]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=420837026]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=200307687]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=1078269176]
+layout_mode = 2
+alignment = 1
+
+[node name="RuneBagMarker" type="Control" parent="MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer" unique_id=1414027003]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=240012916]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RuneSlots" type="GridContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=2066109923]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 10
+
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=402255515]
+layout_mode = 2
+text = "Compile Spell"
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

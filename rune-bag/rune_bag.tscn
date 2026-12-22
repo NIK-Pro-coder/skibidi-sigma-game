@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://k17joad5fe0m"]
+
+[ext_resource type="Script" uid="uid://b5ibu5u7six0" path="res://rune-bag/rune_bag.gd" id="1_lewsp"]
+[ext_resource type="Texture2D" uid="uid://b8odlhi301luq" path="res://icon.svg" id="2_lewsp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6syc"]
+size = Vector2(376, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lewsp"]
+size = Vector2(40, 544)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86vr0"]
+size = Vector2(40, 544)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_86vr0"]
+
+[node name="RuneBag" type="StaticBody2D" unique_id=1991683573]
+collision_mask = 0
+script = ExtResource("1_lewsp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=594347937]
+position = Vector2(0, 292)
+shape = SubResource("RectangleShape2D_d6syc")
+one_way_collision = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1676351493]
+position = Vector2(208, 0)
+shape = SubResource("RectangleShape2D_lewsp")
+one_way_collision = true
+one_way_collision_direction = Vector2(1, 0)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=866391315]
+position = Vector2(-208, 0)
+shape = SubResource("RectangleShape2D_86vr0")
+one_way_collision = true
+one_way_collision_direction = Vector2(-1, 0)
+
+[node name="Spawnpoint" type="Marker2D" parent="." unique_id=737192566]
+unique_name_in_owner = true
+position = Vector2(0, -192)
+
+[node name="RuneKill" type="Area2D" parent="." unique_id=648934341]
+position = Vector2(0, 568)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RuneKill" unique_id=101935883]
+shape = SubResource("WorldBoundaryShape2D_86vr0")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1519336224]
+z_index = -1
+position = Vector2(-208, 20)
+scale = Vector2(0.3125, 4.5625)
+texture = ExtResource("2_lewsp")
+
+[node name="Icon2" type="Sprite2D" parent="." unique_id=916726781]
+z_index = -1
+position = Vector2(0, 292)
+scale = Vector2(2.9375, 0.31250003)
+texture = ExtResource("2_lewsp")
+
+[node name="Icon3" type="Sprite2D" parent="." unique_id=2008783909]
+z_index = -1
+position = Vector2(208, 16)
+scale = Vector2(0.31249994, 4.5)
+texture = ExtResource("2_lewsp")
+
+[connection signal="body_entered" from="RuneKill" to="." method="_on_rune_kill_body_entered"]
