@@ -51,4 +51,6 @@ func _ready() -> void:
 
 func _on_rune_kill_body_entered(body: BaggedRune) -> void:
   body.queue_free()
+  if body.maintain_grab:
+    is_grabbing = false
   SignalBus.rune_dropped.emit(body.rune)

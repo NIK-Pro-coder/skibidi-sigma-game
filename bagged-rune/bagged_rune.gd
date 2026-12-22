@@ -38,6 +38,8 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
   if maintain_grab:
     snapped_to_slot = false
     
+    apply_torque(-rotation * 150)
+    
     var min_dist: float = -1.0
     
     for i: RuneSlot in get_tree().get_nodes_in_group("rune_slot"):
@@ -58,7 +60,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
       
       collision_mask = 2
       
-      var dp := get_global_mouse_position() - global_position
+      var dp := (get_global_mouse_position() + Vector2(0, -16)) - global_position
       apply_central_impulse(dp)
       
       linear_damp = max(0, (200 - dp.length()) / 20.0)

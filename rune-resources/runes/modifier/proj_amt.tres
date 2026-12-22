@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ModifierRune" format=3 uid="uid://bqygx5gv35gh2"]
 
 [ext_resource type="Script" uid="uid://d125607amqm8g" path="res://rune-resources/scripts/modifier_rune.gd" id="1_hpmws"]
+[ext_resource type="Texture2D" uid="uid://3abwu6q852sb" path="res://rune-resources/sprites/phi-rune.png" id="2_2rni0"]
 
 [resource]
 script = ExtResource("1_hpmws")
 changed_stat = 5
 change_by = 1.0
 name = "Projectile Amt Rune"
+texture = ExtResource("2_2rni0")
 metadata/_custom_type_script = "uid://d125607amqm8g"
