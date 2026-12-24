@@ -16,7 +16,7 @@ static func _handle_element_rune(rune: ElementRune, spell: SpellData) -> void:
   spell.why_invalid = "Too many elements"
 static func _handle_modifier_rune(rune: ModifierRune, spell: SpellData) -> void:
   match rune.changed_stat:
-    SpellData.Stats.DAMAGE: spell.damage += rune.change_by
+    SpellData.Stats.POWER: spell.power += rune.change_by
     SpellData.Stats.PROJ_SPD: spell.projectile_speed += rune.change_by
     SpellData.Stats.CHARGE: spell.chargeability += rune.change_by
     SpellData.Stats.HOMING_STR: spell.homing_strength += rune.change_by
@@ -49,6 +49,13 @@ static func _handle_trigger_rune(rune: TriggerRune) -> void:
       extra_trigger[0] += 1
       extra_trigger[1] += 1
       extra_trigger[2] += 1 
+static func _handle_spell_effect_rune(rune: SpellEffectRune, spell: SpellData) -> void:
+  if spell.spell_effect != SpellData.SpellEffects.DAMAGE:
+    spell.invalid = false
+    spell.why_invalid = "Too many spell effects"
+    return
+  
+  spell.spell_effect = rune.spell_effect
 
 static var extra_trigger: Array[int] = []
 
@@ -69,6 +76,7 @@ static func compile(runes: Array[RuneResource]) -> SpellData:
       elif rune is SpellTypeRune: _handle_spell_type_rune(rune, spell)
       elif rune is TargetRune: _handle_target_type_rune(rune, spell)
       elif rune is TriggerRune: _handle_trigger_rune(rune)
+      elif rune is SpellEffectRune: _handle_spell_effect_rune(rune, spell)
       elif rune is ConditionRune:
         var next := runes.slice(i + 1)
         var nested := compile(next)

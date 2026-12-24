@@ -45,7 +45,14 @@ func _ready() -> void:
     "uid://72jbuk11q5dp",
     
     "uid://du1sgsfg6vd7c",
-    "uid://cvy2q5v2la61e"
+    "uid://cvy2q5v2la61e",
+    
+    "uid://bgstlmjlx2gm1",
+    "uid://hj2f0260r1ug",
+    "uid://clux0tpxnvk2f",
+    "uid://htegju8ljwwc",
+    "uid://chssd8x0evrru",
+    "uid://bt7365o3f8onm",
   ]:
     add_rune(load(i))
 
