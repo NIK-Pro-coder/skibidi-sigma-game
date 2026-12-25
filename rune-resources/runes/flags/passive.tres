@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="MiscRune" format=3 uid="uid://d148y6wa8opy0"]
 
-[ext_resource type="Script" uid="uid://bimclwuih0j1c" path="res://rune-resources/scripts/misc_rune.gd" id="1_vhkna"]
+[ext_resource type="Script" uid="uid://bimclwuih0j1c" path="res://rune-resources/scripts/flag_rune.gd" id="1_vhkna"]
 
 [resource]
 script = ExtResource("1_vhkna")

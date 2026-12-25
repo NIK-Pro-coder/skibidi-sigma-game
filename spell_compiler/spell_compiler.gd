@@ -50,14 +50,14 @@ static func _handle_trigger_rune(rune: TriggerRune) -> void:
       extra_trigger[1] += 1
       extra_trigger[2] += 1 
 static func _handle_spell_effect_rune(rune: SpellEffectRune, spell: SpellData) -> void:
-  if spell.spell_effect != SpellData.SpellEffects.DAMAGE:
+  if spell.spell_effect != SpellData.Effects.DAMAGE:
     spell.invalid = false
     spell.why_invalid = "Too many spell effects"
     return
   
   spell.spell_effect = rune.spell_effect
-static func _handle_misc_rune(rune: MiscRune, spell: SpellData) -> void:
-  var key: String = str(SpellData.SpellFlags.keys()[rune.set_flag]).to_lower()
+static func _handle_flag_rune(rune: FlagRune, spell: SpellData) -> void:
+  var key: String = str(SpellData.Flags.keys()[rune.set_flag]).to_lower()
   
   if spell[key]:
     spell.invalid = true
@@ -86,7 +86,7 @@ static func compile(runes: Array[RuneResource]) -> SpellData:
       elif rune is TargetRune: _handle_target_type_rune(rune, spell)
       elif rune is TriggerRune: _handle_trigger_rune(rune)
       elif rune is SpellEffectRune: _handle_spell_effect_rune(rune, spell)
-      elif rune is MiscRune: _handle_misc_rune(rune, spell)
+      elif rune is FlagRune: _handle_flag_rune(rune, spell)
       elif rune is ConditionRune:
         var next := runes.slice(i + 1)
         var nested := compile(next)

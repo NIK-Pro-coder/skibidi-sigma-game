@@ -1,12 +1,12 @@
 extends Resource
 class_name SpellData
 
-enum Elements { NORMAL, FIRE, WATER, EARTH, AIR, LIGHT, DARK }
+enum Elements { NORMAL, AIR, DARK, EARTH, FIRE, LIGHT, WATER }
 enum Types { MISSILE, EXPLOSION, SLASH, BEAM, BOMB, SMITE, CHAIN }
 enum Targets { MOUSE, SELF, RANDOM, CLOSEST, LOW_HEALTH, HIGH_HEALTH }
 enum Stats { ACCURACY, CHARGE, POWER, HOMING_STR, LIFETIME, PROJ_AMT, PROJ_SPD }
-enum SpellEffects { DAMAGE, HEAL, CURSE, BLESS, FLING, PULL, CRUSH }
-enum SpellFlags { PASSIVE }
+enum Effects { DAMAGE, HEAL, CURSE, BLESS, FLING, PULL, CRUSH }
+enum Flags { PASSIVE }
 
 var invalid: bool = false
 var why_invalid: String
@@ -14,7 +14,7 @@ var why_invalid: String
 # Top-level spell info
 @export var target_type: Targets
 @export var spell_type: Types
-@export var spell_effect: SpellEffects
+@export var spell_effect: Effects
 
 # Element info
 @export var element_1: Elements
