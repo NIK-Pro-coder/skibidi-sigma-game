@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SpellEffectRune" format=3 uid="uid://bgstlmjlx2gm1"]
 
-[ext_resource type="Script" uid="uid://dtsn21b1k2wp5" path="res://rune-resources/scripts/spell_effect_rune.gd" id="1_6wog2"]
+[ext_resource type="Script" uid="uid://dtsn21b1k2wp5" path="res://rune-resources/scripts/effect_rune.gd" id="1_6wog2"]
 
 [resource]
 script = ExtResource("1_6wog2")

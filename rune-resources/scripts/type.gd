@@ -1,4 +1,4 @@
 extends RuneResource
-class_name SpellTypeRune
+class_name TypeRune
 
 @export var spell_type: SpellData.Types

@@ -23,7 +23,7 @@ static func _handle_modifier_rune(rune: ModifierRune, spell: SpellData) -> void:
     SpellData.Stats.PROJ_AMT: spell.projectile_amount += rune.change_by
     SpellData.Stats.LIFETIME: spell.lifetime += rune.change_by
     SpellData.Stats.ACCURACY: spell.accuracy += rune.change_by
-static func _handle_spell_type_rune(rune: SpellTypeRune, spell: SpellData) -> void:
+static func _handle_spell_type_rune(rune: TypeRune, spell: SpellData) -> void:
   if spell.spell_type != SpellData.Types.MISSILE:
     spell.invalid = true
     spell.why_invalid = "Too many spell types"
@@ -49,7 +49,7 @@ static func _handle_trigger_rune(rune: TriggerRune) -> void:
       extra_trigger[0] += 1
       extra_trigger[1] += 1
       extra_trigger[2] += 1 
-static func _handle_spell_effect_rune(rune: SpellEffectRune, spell: SpellData) -> void:
+static func _handle_spell_effect_rune(rune: EffectRune, spell: SpellData) -> void:
   if spell.spell_effect != SpellData.Effects.DAMAGE:
     spell.invalid = false
     spell.why_invalid = "Too many spell effects"
@@ -82,10 +82,10 @@ static func compile(runes: Array[RuneResource]) -> SpellData:
     for l in range(extra_trigger.pop_front() + 1):
       if rune is ElementRune: _handle_element_rune(rune, spell)
       elif rune is ModifierRune: _handle_modifier_rune(rune, spell)
-      elif rune is SpellTypeRune: _handle_spell_type_rune(rune, spell)
+      elif rune is TypeRune: _handle_spell_type_rune(rune, spell)
       elif rune is TargetRune: _handle_target_type_rune(rune, spell)
       elif rune is TriggerRune: _handle_trigger_rune(rune)
-      elif rune is SpellEffectRune: _handle_spell_effect_rune(rune, spell)
+      elif rune is EffectRune: _handle_spell_effect_rune(rune, spell)
       elif rune is FlagRune: _handle_flag_rune(rune, spell)
       elif rune is ConditionRune:
         var next := runes.slice(i + 1)
