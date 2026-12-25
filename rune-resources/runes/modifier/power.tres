@@ -7,6 +7,6 @@
 script = ExtResource("1_ekc0p")
 changed_stat = 2
 change_by = 1.0
-name = "Damage Rune"
+name = "Power Rune"
 texture = ExtResource("2_mpms4")
 metadata/_custom_type_script = "uid://d125607amqm8g"

@@ -28,6 +28,7 @@ func _on_button_pressed() -> void:
   
   print("target type: ", spell.target_type)
   print("spell type: ", spell.spell_type)
+  print("spell effect: ", spell.spell_effect)
   
   print("element 1: ", spell.element_1)
   print("element 2: ", spell.element_2)
@@ -35,7 +36,7 @@ func _on_button_pressed() -> void:
   print("on hit: ", spell.on_hit)
   print("on expire: ", spell.on_expire)
 
-  print("damage: ", spell.damage)
+  print("power: ", spell.power)
   print("projectile_speed: ", spell.projectile_speed)
   print("chargeability: ", spell.chargeability)
   print("homing_strength: ", spell.homing_strength)

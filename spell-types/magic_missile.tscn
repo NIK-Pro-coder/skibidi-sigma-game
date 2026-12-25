@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://btcmd0nekjrog"]
+
+[ext_resource type="Script" uid="uid://ckmsnk0fqcrno" path="res://spell-types/magic_missile.gd" id="1_msbeb"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_rkbax"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_oul6g"]
+radius = 0.2
+
+[node name="MagicMissile" type="CharacterBody3D" unique_id=3837448]
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("1_msbeb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=251812646]
+mesh = SubResource("SphereMesh_rkbax")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=741866046]
+shape = SubResource("SphereShape3D_oul6g")
