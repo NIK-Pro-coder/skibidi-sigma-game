@@ -16,13 +16,13 @@ static func _handle_element_rune(rune: ElementRune, spell: SpellData) -> void:
   spell.why_invalid = "Too many elements"
 static func _handle_modifier_rune(rune: ModifierRune, spell: SpellData) -> void:
   match rune.changed_stat:
-    SpellData.Stats.POWER: spell.power += rune.change_by
-    SpellData.Stats.PROJ_SPD: spell.projectile_speed += rune.change_by
-    SpellData.Stats.CHARGE: spell.chargeability += rune.change_by
-    SpellData.Stats.HOMING_STR: spell.homing_strength += rune.change_by
-    SpellData.Stats.PROJ_AMT: spell.projectile_amount += rune.change_by
-    SpellData.Stats.LIFETIME: spell.lifetime += rune.change_by
-    SpellData.Stats.ACCURACY: spell.accuracy += rune.change_by
+    SpellData.Modifiers.POWER: spell.power += rune.change_by
+    SpellData.Modifiers.PROJ_SPD: spell.projectile_speed += rune.change_by
+    SpellData.Modifiers.CHARGE: spell.chargeability += rune.change_by
+    SpellData.Modifiers.HOMING_STR: spell.homing_strength += rune.change_by
+    SpellData.Modifiers.PROJ_AMT: spell.projectile_amount += rune.change_by
+    SpellData.Modifiers.LIFETIME: spell.lifetime += rune.change_by
+    SpellData.Modifiers.ACCURACY: spell.accuracy += rune.change_by
 static func _handle_spell_type_rune(rune: TypeRune, spell: SpellData) -> void:
   if spell.spell_type != SpellData.Types.MISSILE:
     spell.invalid = true
