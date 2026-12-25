@@ -37,8 +37,8 @@ func _unhandled_input(event: InputEvent) -> void:
   if event is InputEventMouseMotion:
     var y_rot: float = event.relative.x * -0.01 * MOUSE_SENSITIVITY
     
-    camera.rotation.y += y_rot
+    rotate_y(y_rot)
     forward = forward.rotated(Vector3.UP, y_rot)
 
-    camera.rotation.x += event.relative.y * -0.01 * MOUSE_SENSITIVITY
+    camera.rotate_x(event.relative.y * -0.01 * MOUSE_SENSITIVITY)
     camera.rotation.x = clamp(camera.rotation.x, -PI/2.0, PI/2.0)
