@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_l51vq")
-element_type = 1
+element_type = 4
 name = "Fire Rune"
 metadata/_custom_type_script = "uid://bhxb6khqr1t54"

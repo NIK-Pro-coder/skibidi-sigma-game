@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_ekc0p")
-changed_stat = 2
+changed_stat = 4
 change_by = 1.0
 name = "Power Rune"
 texture = ExtResource("2_mpms4")

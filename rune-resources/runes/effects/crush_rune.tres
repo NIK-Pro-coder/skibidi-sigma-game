@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="SpellEffectRune" format=3 uid="uid://hj2f0260r1ug"]
+[gd_resource type="Resource" script_class="EffectRune" format=3 uid="uid://hj2f0260r1ug"]
 
 [ext_resource type="Script" uid="uid://dtsn21b1k2wp5" path="res://rune-resources/scripts/effect_rune.gd" id="1_e0mjm"]
 
 [resource]
 script = ExtResource("1_e0mjm")
-spell_effect = 6
+spell_effect = 2
 name = "Crush Rune"
 metadata/_custom_type_script = "uid://dtsn21b1k2wp5"

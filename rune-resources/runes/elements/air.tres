@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_qjfyk")
-element_type = 4
+element_type = 1
 name = "Air Rune"
 metadata/_custom_type_script = "uid://bhxb6khqr1t54"

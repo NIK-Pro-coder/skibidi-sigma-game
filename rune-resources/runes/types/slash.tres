@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="SpellTypeRune" format=3 uid="uid://7j6wvvtpg4qy"]
+[gd_resource type="Resource" script_class="TypeRune" format=3 uid="uid://7j6wvvtpg4qy"]
 
 [ext_resource type="Script" uid="uid://d0jxa8hj4p7gn" path="res://rune-resources/scripts/type.gd" id="1_fyq63"]
 
 [resource]
 script = ExtResource("1_fyq63")
-spell_type = 2
+spell_type = 5
 name = "Slash Rune"
 metadata/_custom_type_script = "uid://d0jxa8hj4p7gn"

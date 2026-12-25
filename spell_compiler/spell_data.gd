@@ -4,9 +4,9 @@ class_name SpellData
 enum Effects { DAMAGE, BLESS, CRUSH, CURSE, FLING, HEAL, PULL }
 enum Elements { NORMAL, AIR, DARK, EARTH, FIRE, LIGHT, WATER }
 enum Flags { PASSIVE }
-enum Modifiers { ACCURACY, CHARGE, POWER, HOMING_STR, LIFETIME, PROJ_AMT, PROJ_SPD }
-enum Types { MISSILE, EXPLOSION, SLASH, BEAM, BOMB, SMITE, CHAIN }
-enum Targets { MOUSE, SELF, RANDOM, CLOSEST, LOW_HEALTH, HIGH_HEALTH }
+enum Modifiers { ACCURACY, CHARGE, HOMING, LIFETIME, POWER, PROJ_AMT, PROJ_SPD }
+enum Targets { MOUSE, CLOSEST, HIGH_HEALTH, LOW_HEALTH, RANDOM, SELF }
+enum Types { MISSILE, BEAM, BOMB, CHAIN, EXPLOSION, SLASH, SMITE }
 
 var invalid: bool = false
 var why_invalid: String

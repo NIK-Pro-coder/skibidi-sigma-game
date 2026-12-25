@@ -19,7 +19,7 @@ static func _handle_modifier_rune(rune: ModifierRune, spell: SpellData) -> void:
     SpellData.Modifiers.POWER: spell.power += rune.change_by
     SpellData.Modifiers.PROJ_SPD: spell.projectile_speed += rune.change_by
     SpellData.Modifiers.CHARGE: spell.chargeability += rune.change_by
-    SpellData.Modifiers.HOMING_STR: spell.homing_strength += rune.change_by
+    SpellData.Modifiers.HOMING: spell.homing_strength += rune.change_by
     SpellData.Modifiers.PROJ_AMT: spell.projectile_amount += rune.change_by
     SpellData.Modifiers.LIFETIME: spell.lifetime += rune.change_by
     SpellData.Modifiers.ACCURACY: spell.accuracy += rune.change_by

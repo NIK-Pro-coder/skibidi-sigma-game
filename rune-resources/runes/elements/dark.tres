@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_2833c")
-element_type = 6
+element_type = 2
 name = "Dark Rune"
 metadata/_custom_type_script = "uid://bhxb6khqr1t54"

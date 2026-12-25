@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_yfk3q")
-target_type = 3
+target_type = 1
 name = "Closest Rune"
 metadata/_custom_type_script = "uid://swa6vixsvptl"
