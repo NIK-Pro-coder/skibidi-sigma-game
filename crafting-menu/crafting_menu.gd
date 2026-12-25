@@ -36,6 +36,8 @@ func _on_button_pressed() -> void:
   print("on hit: ", spell.on_hit)
   print("on expire: ", spell.on_expire)
 
+  print("passive: ", spell.passive)
+
   print("power: ", spell.power)
   print("projectile_speed: ", spell.projectile_speed)
   print("chargeability: ", spell.chargeability)

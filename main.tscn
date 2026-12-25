@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cr8rxlepr6j0e"]
 
 [ext_resource type="PackedScene" uid="uid://fdccpotwysc7" path="res://player/player.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://btcmd0nekjrog" path="res://spell-types/magic_missile.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://btcmd0nekjrog" path="res://spell-types/spell_projectile.tscn" id="2_0xm2m"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 size = Vector3(500, 0, 500)

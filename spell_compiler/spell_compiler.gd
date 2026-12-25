@@ -56,6 +56,15 @@ static func _handle_spell_effect_rune(rune: SpellEffectRune, spell: SpellData) -
     return
   
   spell.spell_effect = rune.spell_effect
+static func _handle_misc_rune(rune: MiscRune, spell: SpellData) -> void:
+  var key: String = str(SpellData.SpellFlags.keys()[rune.set_flag]).to_lower()
+  
+  if spell[key]:
+    spell.invalid = true
+    spell.why_invalid = "Already set %s" % key
+    return
+  
+  spell[key] = true
 
 static var extra_trigger: Array[int] = []
 
@@ -77,6 +86,7 @@ static func compile(runes: Array[RuneResource]) -> SpellData:
       elif rune is TargetRune: _handle_target_type_rune(rune, spell)
       elif rune is TriggerRune: _handle_trigger_rune(rune)
       elif rune is SpellEffectRune: _handle_spell_effect_rune(rune, spell)
+      elif rune is MiscRune: _handle_misc_rune(rune, spell)
       elif rune is ConditionRune:
         var next := runes.slice(i + 1)
         var nested := compile(next)
