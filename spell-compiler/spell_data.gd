@@ -8,14 +8,17 @@ enum Modifiers { ACCURACY, CHARGE, HOMING, LIFETIME, POWER, PROJ_AMT, PROJ_SPD }
 enum Targets { MOUSE, CLOSEST, HIGH_HEALTH, LOW_HEALTH, RANDOM, SELF }
 enum Types { MISSILE, BEAM, BOMB, CHAIN, EXPLOSION, SLASH, SMITE }
 
+const PROJECTILES: Dictionary[Types, PackedScene] = {
+  Types.MISSILE: preload("uid://btcmd0nekjrog")
+}
+
 var invalid: bool = false
 var why_invalid: String
 
 # Top-level spell info
 @export var target_type: Targets
 
-@export var spall_type: Types
-@export var spell_projectile: PackedScene
+@export var spell_type: Types
 
 @export var spell_effect: Effects
 
@@ -40,4 +43,10 @@ var why_invalid: String
 @export var accuracy: float = 0.0
 
 func cast(p: Player) -> void:
-  pass
+  var proj: SpellProjectile = PROJECTILES[spell_type].instantiate()
+  
+  p.get_tree().get_root().add_child(proj)
+  
+  proj.global_position = p.global_position
+  proj.create(self, p.global_position + Vector3(100, 0, 0))
+  

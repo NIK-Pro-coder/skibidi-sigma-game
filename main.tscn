@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://cr8rxlepr6j0e"]
 
 [ext_resource type="PackedScene" uid="uid://fdccpotwysc7" path="res://player/player.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://btcmd0nekjrog" path="res://spell-types/spell_projectile.tscn" id="2_0xm2m"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 size = Vector3(500, 0, 500)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_bf5fw"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(1, 0, 0, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ig7tw"]
+material = SubResource("StandardMaterial3D_0xm2m")
 
 [node name="Main" type="Node3D" unique_id=202684750]
 
@@ -30,6 +33,3 @@ mesh = SubResource("CapsuleMesh_ig7tw")
 
 [node name="Player" parent="." unique_id=1958144331 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0032117814, 1, -0.0032641664)
-
-[node name="MagicMissile" parent="." unique_id=3837448 instance=ExtResource("2_0xm2m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2422886, 4.389249, -2.7161608)

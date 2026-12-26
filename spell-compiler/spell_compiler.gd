@@ -29,8 +29,7 @@ static func _handle_spell_type_rune(rune: TypeRune, spell: SpellData) -> void:
     spell.why_invalid = "Too many spell types"
     return
   
-  spell.spall_type = rune.spell_type
-  spell.spell_projectile = rune.spell_projectile
+  spell.spell_type = rune.spell_type
 static func _handle_target_type_rune(rune: TargetRune, spell: SpellData) -> void:
   if spell.target_type != SpellData.Targets.MOUSE:
     spell.invalid = true
