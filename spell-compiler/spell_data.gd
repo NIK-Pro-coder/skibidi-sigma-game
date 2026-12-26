@@ -13,7 +13,10 @@ var why_invalid: String
 
 # Top-level spell info
 @export var target_type: Targets
-@export var spell_type: Types
+
+@export var spall_type: Types
+@export var spell_projectile: PackedScene
+
 @export var spell_effect: Effects
 
 # Element info
