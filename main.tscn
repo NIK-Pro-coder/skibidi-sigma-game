@@ -1,17 +1,13 @@
 [gd_scene format=3 uid="uid://cr8rxlepr6j0e"]
 
+[ext_resource type="PackedScene" uid="uid://s2s1cbujiqwx" path="res://enemies/enemy.tscn" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://fdccpotwysc7" path="res://player/player.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://b8odlhi301luq" path="res://icon.svg" id="2_0xm2m"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
 size = Vector3(500, 0, 500)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_bf5fw"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_ig7tw"]
-material = SubResource("StandardMaterial3D_0xm2m")
 
 [node name="Main" type="Node3D" unique_id=202684750]
 
@@ -27,9 +23,26 @@ shape = SubResource("WorldBoundaryShape3D_bf5fw")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1935707162]
 transform = Transform3D(1, 0, 0, 0, 0.807405, 0.58999753, 0, -0.58999753, 0.807405, 0, 0, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1027444770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8569381, -5.57672)
-mesh = SubResource("CapsuleMesh_ig7tw")
+[node name="Enemy" parent="." unique_id=69961292 instance=ExtResource("1_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6)
 
 [node name="Player" parent="." unique_id=1958144331 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0032117814, 1, -0.0032641664)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2050860163]
+
+[node name="Crosshair" type="TextureRect" parent="CanvasLayer" unique_id=1484481786]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+pivot_offset = Vector2(64, 64)
+texture = ExtResource("2_0xm2m")

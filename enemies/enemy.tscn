@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://s2s1cbujiqwx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u6esd"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_msbeb"]
+material = SubResource("StandardMaterial3D_u6esd")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lrqaj"]
+
+[node name="Enemy" type="CharacterBody3D" unique_id=69961292]
+collision_layer = 4
+collision_mask = 5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=752793268]
+mesh = SubResource("CapsuleMesh_msbeb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1157765434]
+shape = SubResource("CapsuleShape3D_lrqaj")

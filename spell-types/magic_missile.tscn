@@ -20,3 +20,7 @@ mesh = SubResource("SphereMesh_yl4ke")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=500228316]
 shape = SubResource("SphereShape3D_msbeb")
+
+[node name="LifetimeTimer" type="Timer" parent="." unique_id=3775334]
+unique_name_in_owner = true
+one_shot = true
