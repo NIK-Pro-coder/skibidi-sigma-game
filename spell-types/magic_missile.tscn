@@ -12,6 +12,7 @@ radius = 0.2
 
 [node name="MagicMissile" type="CharacterBody3D" unique_id=1909207440]
 collision_layer = 0
+motion_mode = 1
 script = ExtResource("1_msbeb")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2112113174]
