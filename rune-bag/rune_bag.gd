@@ -30,7 +30,6 @@ func _ready() -> void:
     "uid://b8h4ofpwgs0nm",
     
     "uid://c7m7yad2wj61k",
-    "uid://b52xewqr6scj",
     "uid://42dv3tvp1612",
     "uid://bvflscy4mjljr",
     "uid://dj4tahmcef5l6",

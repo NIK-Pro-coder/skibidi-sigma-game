@@ -14,6 +14,8 @@ func get_child_max_size() -> float:
   for i: Control in get_children():
     if !i.visible: continue
     
+    i.size = Vector2.ZERO
+    
     var sx := i.size.x / 2.0
     var sy := i.size.y / 2.0
     

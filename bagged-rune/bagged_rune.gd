@@ -15,7 +15,7 @@ var maintain_grab: bool = false
 var snapped_to_slot: bool = false
 var slot_snapped: RuneSlot
 
-func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
   var mpos := get_global_mouse_position()
   var hovered := (global_position - mpos).length_squared() < 200
   
