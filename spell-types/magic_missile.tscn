@@ -24,3 +24,13 @@ shape = SubResource("SphereShape3D_msbeb")
 [node name="LifetimeTimer" type="Timer" parent="." unique_id=3775334]
 unique_name_in_owner = true
 one_shot = true
+
+[node name="EnemyHit" type="Area3D" parent="." unique_id=1541532921]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="EnemyHit" unique_id=1843126479]
+visible = false
+shape = SubResource("SphereShape3D_msbeb")
+
+[connection signal="body_entered" from="EnemyHit" to="." method="_on_enemy_hit_body_entered"]
