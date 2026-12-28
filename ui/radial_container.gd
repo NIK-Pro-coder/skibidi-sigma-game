@@ -3,8 +3,8 @@
 extends Container
 class_name RadialContainer
 
-@export_range(-180, 180, 0.001, "radians_as_degrees") var angle_offset = 0.0
-@export var circle_color: Color
+var angle_offset := 0.0
+var circle_color: Color = Color.BLACK
 
 var inner_radius: float = 0.0
 
@@ -66,7 +66,7 @@ func _notification(what: int) -> void:
 
 func _draw() -> void:
   if get_visible_children() >= 1:
-    draw_circle(size / 2.0, get_offset_mult(), circle_color, false, 5.0)
+    draw_circle(size / 2.0, get_offset_mult(), circle_color, false, 4.0)
 
 func _process(_delta: float) -> void:
   queue_sort()

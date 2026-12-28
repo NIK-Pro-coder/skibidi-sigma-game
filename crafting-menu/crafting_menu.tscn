@@ -74,7 +74,6 @@ layout_mode = 2
 [node name="RadialContainer2" type="Container" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer" unique_id=305031925]
 layout_mode = 2
 script = ExtResource("5_thrf4")
-angle_offset = 0.6283185307179586
 metadata/_custom_type_script = "uid://de47kbbcq1s6r"
 
 [node name="RuneSlot" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/RadialContainer2" unique_id=776752044 instance=ExtResource("6_vh60f")]
@@ -92,7 +91,6 @@ layout_mode = 2
 [node name="RadialContainer3" type="Container" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer" unique_id=2020118736]
 layout_mode = 2
 script = ExtResource("5_thrf4")
-angle_offset = 1.2566370614359172
 metadata/_custom_type_script = "uid://de47kbbcq1s6r"
 
 [node name="RuneSlot" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/RadialContainer3" unique_id=848539495 instance=ExtResource("6_vh60f")]
@@ -116,7 +114,6 @@ layout_mode = 2
 [node name="RadialContainer4" type="Container" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer" unique_id=39889738]
 layout_mode = 2
 script = ExtResource("5_thrf4")
-angle_offset = 1.8849555921538759
 metadata/_custom_type_script = "uid://de47kbbcq1s6r"
 
 [node name="RuneSlot" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/RadialContainer4" unique_id=1375312326 instance=ExtResource("6_vh60f")]
