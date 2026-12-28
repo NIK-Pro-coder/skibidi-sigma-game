@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_h07eb")
-target_type = 1
+target_type = 5
 name = "Self Rune"
 metadata/_custom_type_script = "uid://swa6vixsvptl"

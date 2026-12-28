@@ -8,6 +8,8 @@ const SPEED: float = 5.0
 const JUMP_STRENGTH: float = 17.0
 const GRAVITY: float = 0.75
 
+@export var spell: SpellData
+
 @onready var camera: Camera3D = %Camera
 
 var forward: Vector3 = Vector3(0.0, 0.0, -1.0)
@@ -32,6 +34,11 @@ func _physics_process(delta: float) -> void:
   velocity = Vector3(vel.x, velocity.y - GRAVITY, vel.z)
   
   move_and_slide()
+
+func _process(delta: float) -> void:
+  if Input.is_action_just_pressed("cast"):
+    spell.cast(self)
+    print("hi")
 
 func _unhandled_input(event: InputEvent) -> void:
   if event is InputEventMouseMotion:
