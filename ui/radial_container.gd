@@ -3,7 +3,10 @@
 extends Container
 class_name RadialContainer
 
-@export var inner_radius: float = 0.0
+@export_range(-180, 180, 0.001, "radians_as_degrees") var angle_offset = 0.0
+@export var circle_color: Color
+
+var inner_radius: float = 0.0
 
 func get_child_max_size() -> float:
   var child_size := 0.0
@@ -22,8 +25,9 @@ func get_visible_children() -> int:
   return len(get_children().filter(func(x): return x.visible))
 
 func get_offset_mult() -> float:
-  var off_mult := get_child_max_size() * .75
+  var off_mult := get_child_max_size()
   var v_c := get_visible_children()
+  
   if v_c <= 2:
       off_mult *= (v_c - 1.0)
   else:
@@ -45,7 +49,7 @@ func position_children() -> void:
     
     var rad = c_idx / float(get_visible_children()) * PI * 2.0
     
-    var offset := Vector2.from_angle(rad) * off_mult
+    var offset := Vector2.from_angle(rad + angle_offset) * off_mult
     
     i.position = center_pos + offset - i.size / 2.0
     
@@ -56,18 +60,11 @@ func _get_minimum_size() -> Vector2:
 
 func _notification(what: int) -> void:
   if what == NOTIFICATION_SORT_CHILDREN:
-    get_child_max_size()
     position_children()
 
 func _draw() -> void:
-  if Engine.is_editor_hint():
-    draw_circle(global_position + size / 2.0, get_offset_mult(), Color.GREEN, false)
-    draw_circle(global_position + size / 2.0, inner_radius, Color.ORANGE, false)
-    var side_len := get_offset_mult() + get_child_max_size()
-    draw_rect(Rect2(
-      global_position + size / 2.0 - Vector2.ONE * side_len,
-      Vector2.ONE * side_len * 2.0
-    ), Color.RED, false)
+  if get_visible_children() >= 1:
+    draw_circle(size / 2.0, get_offset_mult(), circle_color, false, 5.0)
 
 func _process(_delta: float) -> void:
   queue_sort()
