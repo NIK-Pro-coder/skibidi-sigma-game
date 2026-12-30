@@ -8,9 +8,10 @@ const SPEED: float = 5.0
 const JUMP_STRENGTH: float = 17.0
 const GRAVITY: float = 0.75
 
-@export var spell: SpellScroll
+@export var scroll: SpellScroll
 
-@onready var camera: Camera3D = %Camera
+@onready var head: Node3D = %Head
+@onready var spell_caster: SpellCaster = %SpellCaster
 
 var forward: Vector3 = Vector3(0.0, 0.0, -1.0)
 
@@ -35,10 +36,9 @@ func _physics_process(delta: float) -> void:
   
   move_and_slide()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
   if Input.is_action_just_pressed("cast"):
-    spell.cast(self)
-    print("hi")
+    spell_caster.cast(scroll.spell, self)
 
 func _unhandled_input(event: InputEvent) -> void:
   if event is InputEventMouseMotion:
@@ -47,5 +47,5 @@ func _unhandled_input(event: InputEvent) -> void:
     rotate_y(y_rot)
     forward = forward.rotated(Vector3.UP, y_rot)
 
-    camera.rotate_x(event.relative.y * -0.01 * MOUSE_SENSITIVITY)
-    camera.rotation.x = clamp(camera.rotation.x, -PI/2.0, PI/2.0)
+    head.rotate_x(event.relative.y * -0.01 * MOUSE_SENSITIVITY)
+    head.rotation.x = clamp(head.rotation.x, -PI/2.0, PI/2.0)

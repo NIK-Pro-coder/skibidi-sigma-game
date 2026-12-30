@@ -3,14 +3,16 @@
 [ext_resource type="Script" uid="uid://cunvily7s8rwp" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="Script" uid="uid://cvponr5uvioc8" path="res://spell-scroll/spell_scroll.gd" id="2_g1dw6"]
 [ext_resource type="Script" uid="uid://dltkswd12vuyx" path="res://spell-scroll/spell_data.gd" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://dttsgcxiolnjo" path="res://spell-caster/spell_caster.gd" id="4_yw30f"]
 
-[sub_resource type="Resource" id="Resource_yw30f"]
+[sub_resource type="Resource" id="Resource_qjkh3"]
 script = ExtResource("2_rkbax")
+spell_types = Array[int]([1])
 metadata/_custom_type_script = "uid://dltkswd12vuyx"
 
-[sub_resource type="Resource" id="Resource_rkbax"]
+[sub_resource type="Resource" id="Resource_g1dw6"]
 script = ExtResource("2_g1dw6")
-spell = SubResource("Resource_yw30f")
+spell = SubResource("Resource_qjkh3")
 metadata/_custom_type_script = "uid://cvponr5uvioc8"
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ig7tw"]
@@ -20,7 +22,7 @@ metadata/_custom_type_script = "uid://cvponr5uvioc8"
 [node name="Player" type="CharacterBody3D" unique_id=1958144331]
 collision_layer = 2
 script = ExtResource("1_oul6g")
-spell = SubResource("Resource_rkbax")
+scroll = SubResource("Resource_g1dw6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=436656146]
 mesh = SubResource("CapsuleMesh_ig7tw")
@@ -28,6 +30,13 @@ mesh = SubResource("CapsuleMesh_ig7tw")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1062753008]
 shape = SubResource("CapsuleShape3D_0xm2m")
 
-[node name="Camera" type="Camera3D" parent="." unique_id=772990064]
+[node name="Head" type="Node3D" parent="." unique_id=11455039]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62483567, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+
+[node name="SpellCaster" type="Node3D" parent="Head" unique_id=13787845]
+unique_name_in_owner = true
+script = ExtResource("4_yw30f")
+metadata/_custom_type_script = "uid://dttsgcxiolnjo"
+
+[node name="Camera" type="Camera3D" parent="Head" unique_id=772990064]

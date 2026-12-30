@@ -34,12 +34,3 @@ func compile_spell() -> void:
     i.apply_rune(spell)
 
   spell.debug_print()
-
-func cast(p: Player) -> void:
-  # TODO: Create projectiles
-  # TODO: Apply effects
-  # TODO: Apply element
-  # TODO: Apply stats
-  # TODO: Process conditions
-  
-  pass

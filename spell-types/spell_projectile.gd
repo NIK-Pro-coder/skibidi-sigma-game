@@ -5,8 +5,13 @@ class_name SpellProjectile
 
 var spell_data: SpellData
 var target: Vector3
+var caster: SpellCaster
 
-func create(spell: SpellData, to: Vector3) -> void:
+@warning_ignore("unused_signal")
+signal something_hit(what: Node3D)
+
+func create(from: SpellCaster, spell: SpellData, to: Vector3) -> void:
+  caster = from
   target = to
   spell_data = spell
   _create(
