@@ -67,7 +67,6 @@ const ELEMENT_RECIPIES: Dictionary[Array, Elements] = {
 
 @export_category("Stats")
 @export var accuracy: float = 0.0
-@export var homing_strength: float = 0.0
 @export var lifetime: float = 0.0
 @export var piercing: float = 0.0
 @export var power: float = 0.0
@@ -87,5 +86,6 @@ func debug_print() -> void:
   print("power: ", power)
   print("projectile_speed: ", projectile_speed)
   print("projectile_amount: ", projectile_amount)
+  print("piercing: ", piercing)
   print("lifetime: ", lifetime)
   print("accuracy: ", accuracy)

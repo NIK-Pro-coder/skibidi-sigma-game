@@ -12,3 +12,4 @@ func apply_rune(spell: SpellData) -> void:
     SpellData.Modifiers.PROJ_AMT: spell.projectile_amount += 1.0
     SpellData.Modifiers.LIFETIME: spell.lifetime += 1.0
     SpellData.Modifiers.ACCURACY: spell.accuracy += 1.0
+    SpellData.Modifiers.PIERCING: spell.piercing += 1.0

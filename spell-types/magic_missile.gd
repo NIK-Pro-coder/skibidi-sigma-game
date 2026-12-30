@@ -1,12 +1,28 @@
 extends SpellProjectile
 
-var speed := 5.0
+@onready var mesh: MeshInstance3D = %Mesh
+@onready var collider: CollisionShape3D = %Collider
+
+var speed := 0.0
 var direction := Vector3.ZERO
 
 func _create(power: float, projectile_speed: float, piercing: int) -> void:
   direction = (target - global_position).normalized()
 
-  speed += projectile_speed
+  var spd_f := 1.0 + projectile_speed / 5.0
+
+  speed = 5.0 * spd_f
+  
+  var pow_f := 1.0 + power / 5.0
+  
+  var s_mesh := SphereMesh.new()
+  s_mesh.radius = 0.2 * pow_f
+  s_mesh.height = 0.4 * pow_f
+  mesh.mesh = s_mesh
+  
+  var s_shape := SphereShape3D.new()
+  s_shape.radius = 0.2 * pow_f
+  collider.shape = s_shape
 
 func _physics_process(delta: float) -> void:
   velocity = direction * speed * delta * 60
