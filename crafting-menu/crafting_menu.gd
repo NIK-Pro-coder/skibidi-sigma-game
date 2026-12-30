@@ -19,6 +19,7 @@ func _process(_delta: float) -> void:
 
 func _ready() -> void:
   load_scroll(editing_scroll) # TODO: This is for debug, remove this
+  SignalBus.rune_slot_changed.connect(compile_spell)
 
 func load_scroll(scroll: SpellScroll) -> void:
   editing_scroll = scroll
@@ -54,7 +55,7 @@ func load_scroll(scroll: SpellScroll) -> void:
     r.accept_type = RuneSlot.RuneTypes.TYPES
     type_radial.add_child(r)
 
-func _on_button_pressed() -> void:
+func compile_spell() -> void:
   editing_scroll.type_radial.clear()
   for i: RuneSlot in type_radial.get_children():
     if i.full: editing_scroll.type_radial.push_back(i.rune)

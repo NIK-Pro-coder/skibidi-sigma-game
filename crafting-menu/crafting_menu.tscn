@@ -205,9 +205,3 @@ accept_type = 4
 [node name="RuneSlot19" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ConditionRadial" unique_id=1715800466 instance=ExtResource("6_vh60f")]
 layout_mode = 2
 accept_type = 4
-
-[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=402255515]
-layout_mode = 2
-text = "Compile Spell"
-
-[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

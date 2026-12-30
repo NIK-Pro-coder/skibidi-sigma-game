@@ -33,9 +33,10 @@ func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
     rotation = 0
     linear_velocity = Vector2.ZERO
     global_position = slot_snapped.global_position + slot_snapped.size / 2.0
-    if !maintain_grab:
+    if !maintain_grab and !slot_snapped.full:
       slot_snapped.full = true
       slot_snapped.rune = rune
+      SignalBus.rune_slot_changed.emit()
   
   if maintain_grab:
     snapped_to_slot = false
@@ -56,9 +57,10 @@ func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
         snapped_to_slot = true
     
     if !snapped_to_slot:
-      if slot_snapped:
+      if slot_snapped and slot_snapped.full:
         slot_snapped.full = false
         slot_snapped = null
+        SignalBus.rune_slot_changed.emit()
       
       collision_mask = 2
       
