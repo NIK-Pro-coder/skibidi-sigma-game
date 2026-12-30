@@ -76,26 +76,3 @@ func _on_button_pressed() -> void:
     if i.full: editing_scroll.modifier_radial.push_back(i.rune)
   
   editing_scroll.compile_spell()
-  
-  #print("invalid: ", spell.invalid)
-  #print("reason: ", spell.why_invalid)
-  #
-  #print("target type: ", spell.target_type)
-  #print("spell type: ", spell.spell_type)
-  #print("spell effect: ", spell.spell_effect)
-  #
-  #print("element 1: ", spell.element_1)
-  #print("element 2: ", spell.element_2)
-  #
-  #print("on hit: ", spell.on_hit)
-  #print("on expire: ", spell.on_expire)
-#
-  #print("passive: ", spell.passive)
-#
-  #print("power: ", spell.power)
-  #print("projectile_speed: ", spell.projectile_speed)
-  #print("chargeability: ", spell.chargeability)
-  #print("homing_strength: ", spell.homing_strength)
-  #print("projectile_amount: ", spell.projectile_amount)
-  #print("lifetime: ", spell.lifetime)
-  #print("accuracy: ", spell.accuracy)

@@ -13,9 +13,24 @@ var effect_radial: Array[EffectRune] = []
 var modifier_radial: Array[ModifierRune] = []
 var condition_radial: Array[ConditionRune] = []
 
+var spell: SpellData
+
 func compile_spell() -> void:
-  print(type_radial)
-  print(element_radial)
-  print(effect_radial)
-  print(modifier_radial)
-  print(condition_radial)
+  spell = SpellData.new()
+  
+  for i in type_radial:
+    i.apply_rune(spell)
+  
+  for i in element_radial:
+    i.apply_rune(spell)
+  
+  for i in effect_radial:
+    i.apply_rune(spell)
+  
+  for i in modifier_radial:
+    i.apply_rune(spell)
+  
+  for i in condition_radial:
+    i.apply_rune(spell)
+
+  spell.debug_print()
