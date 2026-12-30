@@ -10,16 +10,12 @@ func apply_rune(spell: SpellData) -> void:
     spell.element = element_type
     return
   
+  if element_type in spell.element_comps.slice(0, -1):
+    return
+  
   for i in SpellData.ELEMENT_RECIPIES:
-    var is_correct := true
-    
-    if !spell.element in i:
-      is_correct = false
-    
-    if !element_type in i:
-      is_correct = false
-    
-    if is_correct:
+    if spell.element in i and element_type in i:
       spell.element = SpellData.ELEMENT_RECIPIES[i]
+      return
   
   spell.element = SpellData.Elements.AMALGAMATION
