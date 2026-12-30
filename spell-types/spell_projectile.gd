@@ -17,10 +17,9 @@ func create(from: SpellCaster, spell: SpellData, to: Vector3) -> void:
   _create(
     spell.power,
     spell.projectile_speed,
-    spell.homing_strength,
     spell.lifetime,
     int(spell.piercing)
   )
 
-@abstract func _create(power: float, projectile_speed: float, homing_strength: float, lifetime: float, piercing: int) -> void
+@abstract func _create(power: float, projectile_speed: float, lifetime: float, piercing: int) -> void
 @abstract func _physics_process(delta: float) -> void

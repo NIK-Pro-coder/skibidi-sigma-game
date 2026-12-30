@@ -6,7 +6,7 @@ extends SpellProjectile
 var length := 0.0
 var speed := 15.0
 
-func _create(power: float, projectile_speed: float, homing_strength: float, lifetime: float, piercing: int) -> void:
+func _create(power: float, projectile_speed: float, lifetime: float, piercing: int) -> void:
   reparent(caster)
   look_at(target)
 

@@ -8,9 +8,10 @@ var direction := Vector3.ZERO
 func _ready() -> void:
   lifetime_timer.timeout.connect(queue_free)
 
-func _create(power: float, projectile_speed: float, homing_strength: float, lifetime: float, piercing: int) -> void:
-  speed += projectile_speed
+func _create(power: float, projectile_speed: float, lifetime: float, piercing: int) -> void:
   direction = (target - global_position).normalized()
+
+  speed += projectile_speed
   lifetime_timer.start(5.0 + lifetime)
 
 func _physics_process(delta: float) -> void:

@@ -86,7 +86,6 @@ func debug_print() -> void:
 
   print("power: ", power)
   print("projectile_speed: ", projectile_speed)
-  print("homing_strength: ", homing_strength)
   print("projectile_amount: ", projectile_amount)
   print("lifetime: ", lifetime)
   print("accuracy: ", accuracy)
