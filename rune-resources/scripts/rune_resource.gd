@@ -7,3 +7,5 @@ class_name RuneResource
 @export_multiline() var description: String
 
 @export var texture: Texture2D
+
+@abstract func apply_rune(spell: SpellData) -> void

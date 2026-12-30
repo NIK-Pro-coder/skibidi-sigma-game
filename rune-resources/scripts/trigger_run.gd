@@ -10,3 +10,5 @@ enum Triggers {
 }
 
 @export var trigger_type: Triggers
+
+func apply_rune(_spell: SpellData) -> void: pass

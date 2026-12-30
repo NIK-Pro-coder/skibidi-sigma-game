@@ -3,6 +3,19 @@
 [ext_resource type="Theme" uid="uid://dy0y1t5y02vya" path="res://main_theme.tres" id="1_bf5fw"]
 [ext_resource type="Script" uid="uid://bnfdjr2xwyymy" path="res://crafting-menu/crafting_menu.gd" id="2_xjbku"]
 [ext_resource type="PackedScene" uid="uid://k17joad5fe0m" path="res://rune-bag/rune_bag.tscn" id="3_a3sfs"]
+[ext_resource type="Script" uid="uid://cvponr5uvioc8" path="res://spell-scroll/spell_scroll.gd" id="3_thrf4"]
+[ext_resource type="Script" uid="uid://d4ibs867jekn5" path="res://ui/concentric_radial_container.gd" id="4_lg08c"]
+[ext_resource type="Script" uid="uid://de47kbbcq1s6r" path="res://ui/radial_container.gd" id="5_thrf4"]
+[ext_resource type="PackedScene" uid="uid://dquk77hn4ujy5" path="res://crafting-menu/rune_slot.tscn" id="6_vh60f"]
+
+[sub_resource type="Resource" id="Resource_lg08c"]
+script = ExtResource("3_thrf4")
+max_types = 2
+max_elements = 5
+max_effects = 5
+max_modifiers = 7
+max_conditions = 7
+metadata/_custom_type_script = "uid://cvponr5uvioc8"
 
 [node name="CraftingMenu" type="Control" unique_id=833245565]
 layout_mode = 3
@@ -13,6 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_bf5fw")
 script = ExtResource("2_xjbku")
+editing_scroll = SubResource("Resource_lg08c")
 
 [node name="RuneBag" parent="." unique_id=1991683573 instance=ExtResource("3_a3sfs")]
 unique_name_in_owner = true
@@ -52,13 +66,142 @@ alignment = 1
 layout_mode = 2
 alignment = 1
 
-[node name="RuneSlots" type="GridContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2066109923]
+[node name="ConcentricRadialContainer" type="Container" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=834763347]
+layout_mode = 2
+script = ExtResource("4_lg08c")
+angle_add = 1.8151424220741028
+metadata/_custom_type_script = "uid://d4ibs867jekn5"
+
+[node name="TypeRadial" type="Container" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer" unique_id=998823854]
 unique_name_in_owner = true
 layout_mode = 2
-columns = 10
+script = ExtResource("5_thrf4")
+metadata/_custom_type_script = "uid://de47kbbcq1s6r"
 
-[node name="Button" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=402255515]
+[node name="RuneSlot" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/TypeRadial" unique_id=418535667 instance=ExtResource("6_vh60f")]
 layout_mode = 2
-text = "Compile Spell"
+accept_type = 6
 
-[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[node name="RuneSlot2" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/TypeRadial" unique_id=2031658873 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 6
+
+[node name="ElementRadial" type="Container" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer" unique_id=2145561555]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("5_thrf4")
+metadata/_custom_type_script = "uid://de47kbbcq1s6r"
+
+[node name="RuneSlot3" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ElementRadial" unique_id=1761995276 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 2
+
+[node name="RuneSlot4" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ElementRadial" unique_id=1831535848 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 2
+
+[node name="RuneSlot5" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ElementRadial" unique_id=921843606 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 2
+
+[node name="RuneSlot6" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ElementRadial" unique_id=1299723507 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 2
+
+[node name="RuneSlot7" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ElementRadial" unique_id=1881562861 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 2
+
+[node name="EffectRadial" type="Container" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer" unique_id=97519970]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("5_thrf4")
+metadata/_custom_type_script = "uid://de47kbbcq1s6r"
+
+[node name="RuneSlot8" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/EffectRadial" unique_id=2034376506 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 1
+
+[node name="RuneSlot9" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/EffectRadial" unique_id=97844581 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 1
+
+[node name="RuneSlot10" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/EffectRadial" unique_id=1993918255 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 1
+
+[node name="RuneSlot11" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/EffectRadial" unique_id=735451420 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 1
+
+[node name="RuneSlot12" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/EffectRadial" unique_id=1220580437 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 1
+
+[node name="ModifierRadial" type="Container" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer" unique_id=1229499824]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("5_thrf4")
+metadata/_custom_type_script = "uid://de47kbbcq1s6r"
+
+[node name="RuneSlot13" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ModifierRadial" unique_id=354501503 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot14" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ModifierRadial" unique_id=1420313704 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot15" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ModifierRadial" unique_id=1859678979 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot16" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ModifierRadial" unique_id=753457087 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot17" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ModifierRadial" unique_id=288521432 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot18" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ModifierRadial" unique_id=2019776586 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot19" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ModifierRadial" unique_id=947764220 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="ConditionRadial" type="Container" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer" unique_id=872776709]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("5_thrf4")
+metadata/_custom_type_script = "uid://de47kbbcq1s6r"
+
+[node name="RuneSlot13" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ConditionRadial" unique_id=950986612 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot14" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ConditionRadial" unique_id=1675024873 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot15" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ConditionRadial" unique_id=164442016 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot16" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ConditionRadial" unique_id=1209399750 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot17" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ConditionRadial" unique_id=279281215 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot18" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ConditionRadial" unique_id=1631072341 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
+
+[node name="RuneSlot19" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/ConcentricRadialContainer/ConditionRadial" unique_id=1715800466 instance=ExtResource("6_vh60f")]
+layout_mode = 2
+accept_type = 4
