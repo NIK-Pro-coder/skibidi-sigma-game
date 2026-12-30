@@ -71,14 +71,13 @@ const PROJECTILES: Dictionary[Types, PackedScene] = {
 @export var on_expire: SpellData
 
 @export_category("Stats")
-@export var power: float = 0.0
-@export var projectile_speed: float = 0.0
-@export var chargeability: float = 0.0
-@export var homing_strength: float = 0.0
-@export var projectile_amount: float = 0.0
-@export var lifetime: float = 0.0
 @export var accuracy: float = 0.0
+@export var homing_strength: float = 0.0
+@export var lifetime: float = 0.0
 @export var piercing: float = 0.0
+@export var power: float = 0.0
+@export var projectile_amount: float = 0.0
+@export var projectile_speed: float = 0.0
 
 func get_target_mouse(p: Player) -> Vector3:
   var mouse_pos := p.get_viewport().get_mouse_position()
@@ -113,7 +112,6 @@ func debug_print() -> void:
 
   print("power: ", power)
   print("projectile_speed: ", projectile_speed)
-  print("chargeability: ", chargeability)
   print("homing_strength: ", homing_strength)
   print("projectile_amount: ", projectile_amount)
   print("lifetime: ", lifetime)
