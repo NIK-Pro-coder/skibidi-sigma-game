@@ -23,9 +23,11 @@ func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
     if !bag.is_grabbing and hovered:
       bag.is_grabbing = true
       maintain_grab = true
+      SignalBus.rune_drag_start.emit(rune)
   elif maintain_grab:
     bag.is_grabbing = false
     maintain_grab = false
+    SignalBus.rune_drag_end.emit()
   
   if snapped_to_slot:
     rotation = 0
@@ -43,7 +45,7 @@ func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
     var min_dist: float = -1.0
     
     for i: RuneSlot in get_tree().get_nodes_in_group("rune_slot"):
-      if i.full: continue
+      if i.full or !i.can_accept(rune): continue
       
       var slot_pos := i.global_position + i.size / 2.0
       var dist: float = max(abs(mpos.x - slot_pos.x), abs(mpos.y - slot_pos.y))
