@@ -34,3 +34,6 @@ func compile_spell() -> void:
     i.apply_rune(spell)
 
   spell.debug_print()
+
+func cast(p: Player) -> void:
+  pass

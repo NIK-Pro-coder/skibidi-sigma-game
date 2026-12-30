@@ -8,7 +8,7 @@ const SPEED: float = 5.0
 const JUMP_STRENGTH: float = 17.0
 const GRAVITY: float = 0.75
 
-@export var spell: SpellData
+@export var spell: SpellScroll
 
 @onready var camera: Camera3D = %Camera
 
