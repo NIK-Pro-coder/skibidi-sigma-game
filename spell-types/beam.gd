@@ -4,13 +4,14 @@ extends SpellProjectile
 @export var collider: CollisionShape3D
 
 var length := 0.0
+var speed := 15.0
 
 func _create(power: float, projectile_speed: float, homing_strength: float, lifetime: float, piercing: int) -> void:
   reparent(caster)
   look_at(target)
 
 func _physics_process(delta: float) -> void:
-  length += delta
+  length += delta * speed
   
   (mesh.mesh as CylinderMesh).height = length
   (collider.shape as CylinderShape3D).height = length
