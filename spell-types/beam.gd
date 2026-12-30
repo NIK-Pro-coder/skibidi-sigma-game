@@ -6,9 +6,17 @@ extends SpellProjectile
 var length := 0.0
 var speed := 15.0
 
-func _create(power: float, projectile_speed: float, lifetime: float, piercing: int) -> void:
+func _create(power: float, projectile_speed: float, piercing: int) -> void:
   reparent(caster)
   look_at(target)
+  
+  var c_mesh := CylinderMesh.new()
+  c_mesh.height = 0.001
+  mesh.mesh = c_mesh
+  
+  var c_shape := CylinderShape3D.new()
+  c_shape.height = 0.001
+  collider.shape = c_shape
 
 func _physics_process(delta: float) -> void:
   length += delta * speed

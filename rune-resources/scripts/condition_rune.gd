@@ -8,4 +8,4 @@ enum Conditions {
 
 @export var condition_type: Conditions
 
-func apply_rune(spell: SpellData) -> void: pass
+func apply_rune(_spell: SpellData) -> void: pass
