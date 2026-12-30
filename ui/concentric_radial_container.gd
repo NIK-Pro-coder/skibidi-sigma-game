@@ -3,6 +3,8 @@
 extends Container
 class_name ConcentricRadialContainer
 
+@export_range(-180, 180, 0.1, "radians_as_degrees") var angle_add := 0.0
+
 func sort_radial() -> void:
   var min_rad := 0.0
   var angle_off := 0.0
@@ -14,7 +16,7 @@ func sort_radial() -> void:
       i.angle_offset = angle_off
       i.size = Vector2.ZERO
       
-      angle_off += PI / 5.0
+      angle_off += angle_add
             
       var sz: Vector2 = i.get_minimum_size()
       
@@ -39,3 +41,6 @@ func _get_minimum_size() -> Vector2:
 func _notification(what: int) -> void:
   if what == NOTIFICATION_SORT_CHILDREN:
     sort_radial()
+
+func _process(delta: float) -> void:
+  queue_sort()

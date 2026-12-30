@@ -46,9 +46,9 @@ func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
       if i.full: continue
       
       var slot_pos := i.global_position + i.size / 2.0
-      var dist := (mpos - slot_pos).length_squared()
+      var dist: float = max(abs(mpos.x - slot_pos.x), abs(mpos.y - slot_pos.y))
       
-      if dist <= 256 and (dist < min_dist or min_dist < 0):
+      if dist <= 16 and (dist < min_dist or min_dist < 0):
         min_dist = dist
         slot_snapped = i
         snapped_to_slot = true
