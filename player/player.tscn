@@ -7,7 +7,8 @@
 
 [sub_resource type="Resource" id="Resource_qjkh3"]
 script = ExtResource("2_rkbax")
-spell_types = Array[int]([0])
+spell_types = Array[int]([1])
+power = 5.0
 metadata/_custom_type_script = "uid://dltkswd12vuyx"
 
 [sub_resource type="Resource" id="Resource_g1dw6"]
