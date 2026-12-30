@@ -13,7 +13,7 @@ var effect_radial: Array[EffectRune] = []
 var modifier_radial: Array[ModifierRune] = []
 var condition_radial: Array[ConditionRune] = []
 
-var spell: SpellData
+@export var spell: SpellData
 
 func compile_spell() -> void:
   spell = SpellData.new()
