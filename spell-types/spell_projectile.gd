@@ -35,9 +35,16 @@ func create(from: SpellCaster, spell: SpellData, to: Vector3) -> void:
 @abstract func _create(power: float, projectile_speed: float) -> void
 @abstract func _physics_process(delta: float) -> void
 
+var can_hit_more := true
+
+func on_pierce_end() -> void:
+  queue_free()
+
 func on_hit(what: Node3D) -> void:
-  something_hit.emit(what)
+  if can_hit_more: something_hit.emit(what)
   
   piercing -= 1
   
-  if piercing == -1: queue_free()
+  if piercing == -1:
+    can_hit_more = false
+    on_pierce_end()

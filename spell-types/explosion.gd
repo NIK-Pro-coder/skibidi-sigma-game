@@ -8,12 +8,12 @@ var max_rad := 0.0
 
 func _create(power: float, projectile_speed: float) -> void:
   var s_mesh := SphereMesh.new()
-  s_mesh.radius = 0.0
-  s_mesh.height = 0.0
+  s_mesh.radius = 0.001
+  s_mesh.height = 0.001
   mesh.mesh = s_mesh
   
   var s_shape := SphereShape3D.new()
-  s_shape.radius = 0.0
+  s_shape.radius = 0.001
   collision.shape = s_shape
   
   var pow_f := 1.0 + power / 5.0
@@ -34,3 +34,5 @@ func _physics_process(_delta: float) -> void:
   (mesh.mesh as SphereMesh).height = rad * 2.0
   
   (collision.shape as SphereShape3D).radius = rad
+
+func on_pierce_end() -> void: pass
