@@ -6,7 +6,7 @@ var things_hit: Array[Node3D] = []
 
 func _create(power: float, projectile_speed: float) -> void:
   var enemies := get_tree().get_nodes_in_group("enemy")
-  var last_pos := caster.global_position
+  var last_pos := target
   
   var idx: int = 0
   
