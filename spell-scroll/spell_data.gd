@@ -34,7 +34,7 @@ enum Elements {
 enum Flags { PASSIVE }
 enum Modifiers { ACCURACY, CHARGE, HOMING, LIFETIME, POWER, PIERCING, PROJ_AMT, PROJ_SPD }
 enum Targets { MOUSE, CLOSEST, HIGH_HEALTH, LOW_HEALTH, RANDOM, SELF }
-enum Types { MISSILE, BEAM, BOMB, CHAIN, EXPLOSION, SLASH, SMITE }
+enum Types { MISSILE, BEAM, CHAIN, EXPLOSION, SLASH }
 
 const ELEMENT_RECIPIES: Dictionary[Array, Elements] = {
   [Elements.AIR, Elements.DARK]: Elements.SMOKE,
