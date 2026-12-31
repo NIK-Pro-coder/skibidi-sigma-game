@@ -28,13 +28,13 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6)
 
 [node name="Enemy2" parent="." unique_id=45115348 instance=ExtResource("1_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -8.270069)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6433554, 1, -8.270069)
 
 [node name="Enemy3" parent="." unique_id=1508619092 instance=ExtResource("1_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10.333864)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.272253, 1, -10.333864)
 
 [node name="Enemy4" parent="." unique_id=1024375369 instance=ExtResource("1_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -12.381498)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91040325, 1, -12.381498)
 
 [node name="Player" parent="." unique_id=1958144331 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0032117814, 1, -0.0032641664)

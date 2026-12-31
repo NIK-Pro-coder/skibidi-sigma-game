@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cwdx1s76jwahg"]
+
+[ext_resource type="Script" uid="uid://chggg85idybmp" path="res://spell-types/chain.gd" id="1_o4egy"]
+
+[sub_resource type="Curve3D" id="Curve3D_o4egy"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -2.705245, -0.04480052, 1.5057707, 0, 0, 0, 0, 0, 0, -1.34363, -1.654069, 1.7636997, 0, 0, 0, 0, 0, 0, 1.2373521, -2.155519, 0.66585994, 0, 0, 0, 0, 0, 0, 1.812004, -1.2755783, -0.19584465, 0, 0, 0, 0, 0, 0, 1.6774229, 0.20377219, -1.0432305, 0, 0, 0, 0, 0, 0, 0.57269, 0.90235937, -0.87458897, 0, 0, 0, 0, 0, 0, -0.5421473, 1.2266161, -0.46740365, 0, 0, 0, 0, 0, 0, -1.3477572, 0.5594865, 0.38799715),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 8
+
+[node name="Chain" type="CharacterBody3D" unique_id=1879443807]
+script = ExtResource("1_o4egy")
+
+[node name="Path" type="Path3D" parent="." unique_id=734767548]
+unique_name_in_owner = true
+curve = SubResource("Curve3D_o4egy")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="Path" unique_id=2120176020]
+polygon = PackedVector2Array(-0.1, -0.1, -0.1, 0.1, 0.1, 0.1, 0.1, -0.1)
+mode = 2
+path_node = NodePath("..")
+path_interval_type = 0
+path_interval = 1.0
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = false
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
