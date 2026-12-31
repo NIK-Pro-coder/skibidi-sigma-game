@@ -23,7 +23,7 @@ func create(from: SpellCaster, spell: SpellData, to: Vector3) -> void:
   target = to
   spell_data = spell
   
-  lifetime_timer.start(spell.lifetime)
+  lifetime_timer.start(5.0 + spell.lifetime)
   
   _create(
     spell.power,

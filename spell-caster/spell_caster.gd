@@ -4,6 +4,7 @@ class_name SpellCaster
 const PROJECTILES: Dictionary[SpellData.Types, PackedScene] = {
   SpellData.Types.MISSILE: preload("uid://btcmd0nekjrog"),
   SpellData.Types.BEAM: preload("uid://k4oaxxry1qn7"),
+  SpellData.Types.EXPLOSION: preload("uid://dwy7gea0d2u24"),
 }
 
 func get_target_mouse(p: Player) -> Vector3:

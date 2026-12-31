@@ -22,6 +22,7 @@ shape = SubResource("WorldBoundaryShape3D_bf5fw")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1935707162]
 transform = Transform3D(1, 0, 0, 0, 0.807405, 0.58999753, 0, -0.58999753, 0.807405, 0, 0, 0)
+shadow_enabled = true
 
 [node name="Enemy" parent="." unique_id=69961292 instance=ExtResource("1_h2yge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6)

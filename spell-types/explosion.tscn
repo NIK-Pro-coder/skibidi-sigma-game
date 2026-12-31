@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dwy7gea0d2u24"]
+
+[ext_resource type="Script" uid="uid://cvaouf1w1oxmm" path="res://spell-types/explosion.gd" id="1_c4hot"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_c4hot"]
+radius = 2.5
+height = 5.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_u18pe"]
+radius = 2.5
+
+[node name="Explosion" type="CharacterBody3D" unique_id=2111474962]
+script = ExtResource("1_c4hot")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1760014497]
+unique_name_in_owner = true
+mesh = SubResource("SphereMesh_c4hot")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=412930322]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Collision" type="CollisionShape3D" parent="Area3D" unique_id=2008469368]
+unique_name_in_owner = true
+shape = SubResource("SphereShape3D_u18pe")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
