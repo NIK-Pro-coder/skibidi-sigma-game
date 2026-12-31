@@ -7,10 +7,10 @@ var spell_data: SpellData
 var target: Vector3
 var caster: SpellCaster
 
-@warning_ignore("unused_signal")
 signal something_hit(what: Node3D)
 
 var lifetime_timer := Timer.new()
+var piercing: int = 0
 
 func _ready() -> void:
   lifetime_timer.autostart = true
@@ -23,13 +23,21 @@ func create(from: SpellCaster, spell: SpellData, to: Vector3) -> void:
   target = to
   spell_data = spell
   
+  piercing = int(spell.piercing)
+  
   lifetime_timer.start(5.0 + spell.lifetime)
   
   _create(
     spell.power,
     spell.projectile_speed,
-    int(spell.piercing)
   )
 
-@abstract func _create(power: float, projectile_speed: float, piercing: int) -> void
+@abstract func _create(power: float, projectile_speed: float) -> void
 @abstract func _physics_process(delta: float) -> void
+
+func on_hit(what: Node3D) -> void:
+  something_hit.emit(what)
+  
+  piercing -= 1
+  
+  if piercing == -1: queue_free()

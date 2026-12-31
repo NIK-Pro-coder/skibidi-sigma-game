@@ -6,7 +6,7 @@ extends SpellProjectile
 var rad := 0.0
 var max_rad := 0.0
 
-func _create(power: float, projectile_speed: float, piercing: int) -> void:
+func _create(power: float, projectile_speed: float) -> void:
   var s_mesh := SphereMesh.new()
   s_mesh.radius = 0.0
   s_mesh.height = 0.0
@@ -34,6 +34,3 @@ func _physics_process(_delta: float) -> void:
   (mesh.mesh as SphereMesh).height = rad * 2.0
   
   (collision.shape as SphereShape3D).radius = rad
-
-func _on_area_3d_body_entered(body: Node3D) -> void:
-  something_hit.emit(body)

@@ -6,7 +6,7 @@ extends SpellProjectile
 var length := 0.0
 var speed := 0.0
 
-func _create(power: float, projectile_speed: float, piercing: int) -> void:
+func _create(power: float, projectile_speed: float) -> void:
   reparent(caster)
   look_at(target)
   
@@ -35,6 +35,3 @@ func _physics_process(delta: float) -> void:
   
   collider.position.z = -length / 2.0
   mesh.position.z = collider.position.z
-
-func _on_area_3d_body_entered(body: Node3D) -> void:
-  something_hit.emit(body)
