@@ -14,6 +14,7 @@ script = ExtResource("1_q0spi")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=768587211]
 unique_name_in_owner = true
+cast_shadow = 0
 mesh = SubResource("BoxMesh_q0spi")
 
 [node name="Collision" type="Area3D" parent="." unique_id=1375790390]
