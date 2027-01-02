@@ -9,13 +9,9 @@ var spd := 0.0
 func _create(power: float, projectile_speed: float) -> void:
   enemies = get_tree().get_nodes_in_group("enemy")
   
-  var spd_f := 1.0 + projectile_speed / 5.0
+  spd = 60.0 * projectile_speed
   
-  spd = 60.0 * spd_f
-  
-  var pow_f := 1.0 + power / 5.0
-  
-  trail.width = 0.1 * pow_f
+  trail.width = 0.1 * power
 
 func _physics_process(delta: float) -> void:
   trail.emitting = len(enemies) > 0 and piercing >= 0

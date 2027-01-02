@@ -16,14 +16,10 @@ func _create(power: float, projectile_speed: float) -> void:
   s_shape.radius = 0.001
   collision.shape = s_shape
   
-  var pow_f := 1.0 + power / 5.0
-  
-  max_rad = 2.5 * pow_f
+  max_rad = 2.5 * power
   rad = 0.0
   
-  var spd_f := 1.0 + projectile_speed / 5.0
-  
-  lifetime_timer.start(lifetime_timer.wait_time / (10.0 * spd_f))
+  lifetime_timer.start(lifetime_timer.wait_time / (10.0 * projectile_speed))
   
   global_position = target
 

@@ -21,7 +21,8 @@ unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=2067678076]
+[node name="Shape" type="CollisionShape3D" parent="Collision" unique_id=2067678076]
+unique_name_in_owner = true
 shape = SubResource("BoxShape3D_q0spi")
 
 [connection signal="body_entered" from="Collision" to="." method="on_hit"]

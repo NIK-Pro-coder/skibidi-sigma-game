@@ -1,6 +1,7 @@
 extends SpellProjectile
 
 @onready var mesh: MeshInstance3D = %Mesh
+@onready var shape: CollisionShape3D = %Shape
 @onready var collision: Area3D = %Collision
 
 func _create(power: float, projectile_speed: float) -> void:
@@ -13,7 +14,7 @@ func _create(power: float, projectile_speed: float) -> void:
   var delta := target - global_position
   
   global_position += delta.normalized() * min(4.0, delta.length())
-  
+
 func _physics_process(delta: float) -> void:
   pass
 

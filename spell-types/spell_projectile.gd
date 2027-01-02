@@ -28,8 +28,8 @@ func create(from: SpellCaster, spell: SpellData, to: Vector3) -> void:
   lifetime_timer.start(5.0 + spell.lifetime)
   
   _create(
-    spell.power,
-    spell.projectile_speed,
+    1.0 + spell.power / 5.0,
+    1.0 + spell.projectile_speed / 5.0,
   )
 
 @abstract func _create(power: float, projectile_speed: float) -> void

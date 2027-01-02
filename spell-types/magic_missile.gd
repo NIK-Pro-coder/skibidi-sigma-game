@@ -9,19 +9,15 @@ var direction := Vector3.ZERO
 func _create(power: float, projectile_speed: float) -> void:
   direction = (target - global_position).normalized()
 
-  var spd_f := 1.0 + projectile_speed / 5.0
-
-  speed = 5.0 * spd_f
-  
-  var pow_f := 1.0 + power / 5.0
+  speed = 5.0 * projectile_speed
   
   var s_mesh := SphereMesh.new()
-  s_mesh.radius = 0.2 * pow_f
-  s_mesh.height = 0.4 * pow_f
+  s_mesh.radius = 0.2 * power
+  s_mesh.height = 0.4 * power
   mesh.mesh = s_mesh
   
   var s_shape := SphereShape3D.new()
-  s_shape.radius = 0.2 * pow_f
+  s_shape.radius = 0.2 * power
   collider.shape = s_shape
 
 func _physics_process(delta: float) -> void:
