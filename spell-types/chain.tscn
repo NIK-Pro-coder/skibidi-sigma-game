@@ -26,7 +26,7 @@ shape = SubResource("SphereShape3D_o4egy")
 
 [node name="Trail" type="Trail3D" parent="." unique_id=2089799844]
 unique_name_in_owner = true
-custom_aabb = AABB(-0.15, -0.15, -0.15, 0.3, 0.3, 0.3)
+custom_aabb = AABB(-0.1, -0.1, -0.1, 0.2, 0.2, 0.2)
 lifetime = 0.5
 width = 0.1
 color_gradient = SubResource("Gradient_o4egy")

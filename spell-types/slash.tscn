@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dqs5r4e46ux7j"]
+
+[ext_resource type="Script" uid="uid://djya86ohtkow3" path="res://spell-types/slash.gd" id="1_q0spi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_q0spi"]
+size = Vector3(0.07, 1.95, 0.07)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q0spi"]
+size = Vector3(0.07, 1.94, 0.07)
+
+[node name="Slash" type="CharacterBody3D" unique_id=1826393238]
+motion_mode = 1
+script = ExtResource("1_q0spi")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=768587211]
+unique_name_in_owner = true
+mesh = SubResource("BoxMesh_q0spi")
+
+[node name="Collision" type="Area3D" parent="." unique_id=1375790390]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=2067678076]
+shape = SubResource("BoxShape3D_q0spi")
+
+[connection signal="body_entered" from="Collision" to="." method="on_hit"]
